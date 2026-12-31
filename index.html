@@ -553,13 +553,6 @@
   .download-row a.secondary{background:var(--green-soft); color:var(--green)}
   @media (prefers-color-scheme: dark){ .download-row a.secondary{color:#BFE3CC} }
   .download-row a:active{transform:scale(.98)}
-  /* ── 거점 안내 ─────────────────────────── */
-  .spots{display:grid; gap:12px; margin-top:30px}
-  @media (min-width:720px){ .spots{grid-template-columns:1fr 1fr} }
-  .spot{border-radius:var(--radius); padding:22px; color:#fff; position:relative; overflow:hidden}
-  .spot.jagal{background:linear-gradient(150deg,#1B5A38,var(--green) 70%)}
-  .spot.farm{background:linear-gradient(150deg,#8A5A14,#6B430C 75%)}
-  .spot .tag{
     display:inline-block; font-size:13.5px; font-weight:800; letter-spacing:.06em;
     background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25);
     padding:4px 10px; border-radius:999px; margin-bottom:12px;
@@ -645,9 +638,6 @@
     .field-panel h3{font-size:21px}
     .field-panel p{font-size:16px; line-height:1.65}
     .download-row a{min-height:50px; font-size:16px}
-    .spot h3{font-size:24px}
-    .spot p{font-size:16.5px; line-height:1.65}
-    .spot .big{font-size:16px}
     .cafe h3{font-size:21px}
     .cafe p{font-size:16px}
     .cafe a{min-height:54px; font-size:17px}
@@ -702,7 +692,7 @@ img{filter:contrast(1.08) saturate(1.12)}
 </style><style>/* top status 2col */ #top-status{display:grid;grid-template-columns:1fr 1fr;gap:10px} #top-status h2{grid-column:1/-1} #top-status>div{margin:0!important;flex-direction:column!important;align-items:flex-start!important}</style><style>.title-place::before{display:none!important}</style><style>#entrance-photos figure:nth-child(3) img{object-position:50% 62%!important}#entrance-photos figure:nth-child(4) img{object-position:72% 32%!important}</style><style>#entrance-photos figure:nth-child(2) img,#entrance-photos figure:nth-child(3) img,#entrance-photos figure:nth-child(4) img{object-fit:contain!important;background:#111}</style><style>#entrance-photos figure:nth-child(2) img,#entrance-photos figure:nth-child(3) img,#entrance-photos figure:nth-child(4) img{object-fit:cover!important;height:360px!important;background:transparent!important}#entrance-photos figure:nth-child(2) img{object-position:50% 50%!important}#entrance-photos figure:nth-child(3) img{object-position:50% 55%!important}#entrance-photos figure:nth-child(4) img{object-position:65% 40%!important}</style></head>
 <style>/* 글자 배열 디테일 2026-12-31 */
 p,h2,h3,.subtitle{word-break:keep-all}
-.stat,.course-name,.spot h3,.route span,.visit-box span{white-space:nowrap}
+.stat,.course-name,.route span,.visit-box span{white-space:nowrap}
 #top-status{background:#0a0a0a;padding:16px;border-radius:24px;margin:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ts-head{grid-column:1/-1;margin-bottom:2px}
 .ts-head h2{color:#ffd11a;font-size:30px;line-height:1.15;white-space:nowrap}
@@ -723,6 +713,16 @@ p,h2,h3,.subtitle{word-break:keep-all}
 @media (min-width:720px){#top-status{grid-template-columns:repeat(4,1fr);max-width:1128px;margin:14px auto}}
 /* 섹션 제목·본문 여백 통일 2026-12-31: 테두리 박스 안쪽 여백 */
 main section:not(.cafe){padding:20px}
+/* 산속에서도 보기 축소: 오프라인 저장 버튼 중심 */
+.field-section{margin-top:22px}
+.field-head h2{font-size:21px}
+.field-head p{font-size:14.5px;margin-top:4px}
+.field-grid{gap:10px;margin-top:12px}
+.field-panel{padding:16px}
+.field-panel h3{font-size:17.5px}
+.field-panel p{font-size:14.5px;line-height:1.55;margin-top:5px}
+.download-row{margin-top:12px}
+.download-row a{min-height:46px}
 @media (max-width:640px){main section:not(.cafe){padding:16px}}
 
   /* 코스 설명 바텀시트 */
@@ -892,26 +892,6 @@ main section:not(.cafe){padding:20px}
   </div>
 
 
-  <!-- 거점 -->
-  <section class="spots" aria-label="주요 거점">
-    <article class="spot jagal">
-      <span class="tag">중심 지점</span>
-      <h3><span class="star">★</span> 자갈마당</h3>
-      <p>라인 1 · 2 · 3 · 4 · 6코스가 만나는 중심 지점입니다. 코스를 갈아타거나 되돌아올 때 기준이 되는 곳이에요.</p>
-      <div class="route" aria-label="자갈마당에서 만나는 코스">
-        <span>라인1</span><span>라인2</span><span>라인3</span><span>라인4</span><span>라인6</span>
-      </div>
-    </article>
-    <article class="spot farm">
-      <span class="tag">근처 거점</span>
-      <h3>불고기팜 농어촌테마공원</h3>
-      <p>지도 범위 밖 남동쪽에 있는 거점입니다. 자갈마당에서 라인3 종점을 거쳐 이어집니다.</p>
-      <p class="big">자갈마당에서 약 <b>4.4km</b></p>
-      <div class="route" aria-label="불고기팜 가는 길">
-        <span>자갈마당</span><i>→</i><span>라인3 종점</span><i>→</i><span>불고기팜</span>
-      </div>
-    </article>
-  </section>
 
   <!-- 오프라인 활용 / GPX -->
   <section class="field-section" aria-labelledby="field-title">
@@ -922,7 +902,7 @@ main section:not(.cafe){padding:20px}
     <div class="field-grid">
       <article class="field-panel">
         <h3>오프라인 지도 저장</h3>
-        <p>위성지도와 개략도 이미지를 내려받아 갤러리나 파일 앱에 보관하면, 산속에서 데이터가 끊겨도 저장한 지도를 열어볼 수 있습니다. 책자 팜플릿을 가지고 있다면 함께 저장해 두는 것도 좋아요.</p>
+        <p>출발 전에 저장해 두면 산속에서 데이터가 끊겨도 지도를 볼 수 있어요.</p>
         <div class="download-row">
           <a href="#" data-offline="satellite" download="라인MTB-트레일맵-위성지도.png">위성지도 저장</a>
           <a class="secondary" href="#" data-offline="overview" download="라인MTB-트레일맵-개략도.png">개략도 저장</a>
