@@ -721,6 +721,34 @@ p,h2,h3,.subtitle{word-break:keep-all}
 .ts-note a{color:#ffd11a}
 @media (max-width:380px){.ts-head h2{font-size:27px}}
 @media (min-width:720px){#top-status{grid-template-columns:repeat(4,1fr);max-width:1128px;margin:14px auto}}
+
+  /* 코스 설명 바텀시트 */
+  body.sheet-open{overflow:hidden}
+  .sheet-wrap{position:fixed; inset:0; z-index:60; visibility:hidden}
+  .sheet-wrap.open{visibility:visible}
+  .sheet-backdrop{position:absolute; inset:0; background:rgba(4,12,8,.55);
+    opacity:0; transition:opacity .25s ease}
+  .sheet-wrap.open .sheet-backdrop{opacity:1}
+  .sheet{position:absolute; left:0; right:0; bottom:0; margin:0 auto;
+    width:min(100%,720px); max-height:88dvh; display:flex; flex-direction:column;
+    background:var(--card); border-radius:22px 22px 0 0;
+    box-shadow:0 -12px 40px rgba(0,0,0,.35);
+    transform:translateY(105%); transition:transform .3s ease;
+    padding-bottom:env(safe-area-inset-bottom,0px)}
+  .sheet-wrap.open .sheet{transform:translateY(0)}
+  .sheet-head{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between;
+    padding:10px 14px 4px; touch-action:none}
+  .sheet-handle{width:52px; height:6px; border-radius:999px; background:var(--line);
+    margin:0 auto}
+  .sheet-close{min-width:96px; min-height:52px; border-radius:999px;
+    background:var(--ink); color:#fff; font-size:18px; font-weight:800;
+    padding:10px 20px; margin-left:auto}
+  .sheet-scroll{overflow-y:auto; -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain; padding:2px 14px 18px}
+  .sheet .detail{margin-bottom:0; box-shadow:none}
+  @media (prefers-reduced-motion: reduce){
+    .sheet,.sheet-backdrop{transition:none}
+  }
 </style>
 <body>
 
@@ -854,45 +882,8 @@ p,h2,h3,.subtitle{word-break:keep-all}
 
     <!-- 코스 -->
     <section aria-label="코스 안내">
-      <div class="detail" id="detail" style="--c:#00B4C4" aria-live="polite">
-        <div class="detail-head">
-          <span class="badge" id="d-badge">1</span>
-          <div>
-            <h2 id="d-title">라인1코스</h2>
-            <p class="dist"><span id="d-dist-prefix">자갈마당에서 종점까지 약</span> <b id="d-dist">6.1km</b></p>
-          </div>
-        </div>
-        <p class="desc" id="d-desc">동쪽 마을과 자갈마당을 북쪽 능선으로 잇는 코스</p>
-        <p class="detail-guide" id="d-guide">★ 자갈마당에서 <b>북동쪽 ↗</b>으로 가면 라인1코스가 나옵니다.</p>
-        <dl class="detail-meta" aria-label="코스 정보표">
-          <div><dt>거리</dt><dd id="d-meta-dist">약 6.1km</dd></div>
-          <div><dt>난이도</dt><dd id="d-meta-diff"><span class="diff-badge diff-intermediate">중급</span></dd></div>
-          <div><dt>자갈마당에서</dt><dd id="d-meta-guide">북동쪽 ↗</dd></div>
-          <div id="d-meta-ele-row"><dt>상승고도</dt><dd id="d-meta-ele"></dd></div>
-          <div id="d-meta-dir-row"><dt>주행 방향</dt><dd id="d-meta-dir"></dd></div>
-          <div><dt>성격</dt><dd id="d-meta-char">북쪽 능선 연결</dd></div>
-          <div id="d-meta-caution-row"><dt>주의 구간</dt><dd id="d-meta-caution"></dd></div>
-          <div><dt>코스 상태</dt><dd id="d-meta-status"></dd></div>
-          <div id="d-meta-checked-row"><dt>마지막 확인일</dt><dd id="d-meta-checked"></dd></div>
-        </dl>
-        <div class="ele-box" id="ele-box">
-          <div class="ele-head">
-            <h3>고도 프로필</h3>
-            <span id="ele-stats"></span>
-          </div>
-          <svg id="ele-svg" viewBox="0 0 340 118" role="img"
-               aria-label="선택한 코스의 거리별 고도 곡선"></svg>
-          <div class="ele-axis" id="ele-axis"><span>출발</span><span id="ele-axis-end">궤적 거리 약 7.8km</span></div>
-          <button class="gpx-dl" id="gpx-dl" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
-            <span id="gpx-dl-label">라인1코스 GPX 다운로드 (일부 구간 실궤적)</span>
-          </button>
-          <p class="ele-note" id="ele-note">지도 선과 GPX는 전체 약 6.1km 중 일부 구간(약 2.9km)의 실궤적입니다. </p>
-        </div>
-      </div>
-
-      <h2 class="section-title">코스 안내</h2>
-      <p class="section-sub">코스를 누르면 트레일맵에서 해당 코스 선이 굵게 강조되고, 다시 누르면 풀립니다. 거리는 자갈마당 기준 약 거리예요(라인3-1·4코스는 실측 구간, 라인6코스는 실측).</p>
+            <h2 class="section-title">코스 안내</h2>
+      <p class="section-sub">코스를 누르면 아래에서 설명창이 올라오고 지도에서 해당 코스 선이 굵게 강조됩니다. 같은 코스를 다시 누르면 강조가 풀립니다. 거리는 자갈마당 기준 약 거리예요(라인3-1·4코스는 실측 구간, 라인6코스는 실측).</p>
       <div class="cards" id="cards"></div>
     </section>
   </div>
@@ -962,6 +953,55 @@ p,h2,h3,.subtitle{word-break:keep-all}
     </p>
   </div>
 </footer>
+
+<!-- 코스 설명 바텀시트 -->
+<div class="sheet-wrap" id="course-sheet-wrap" aria-hidden="true">
+  <div class="sheet-backdrop" id="course-sheet-backdrop"></div>
+  <div class="sheet" id="course-sheet" role="dialog" aria-modal="true" aria-labelledby="d-title">
+    <div class="sheet-head" id="course-sheet-head">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button class="sheet-close" id="course-sheet-close" type="button">닫기 ✕</button>
+    </div>
+    <div class="sheet-scroll" id="course-sheet-scroll">
+      <div class="detail" id="detail" style="--c:#00B4C4" aria-live="polite">
+        <div class="detail-head">
+          <span class="badge" id="d-badge">1</span>
+          <div>
+            <h2 id="d-title">라인1코스</h2>
+            <p class="dist"><span id="d-dist-prefix">자갈마당에서 종점까지 약</span> <b id="d-dist">6.1km</b></p>
+          </div>
+        </div>
+        <p class="desc" id="d-desc">동쪽 마을과 자갈마당을 북쪽 능선으로 잇는 코스</p>
+        <p class="detail-guide" id="d-guide">★ 자갈마당에서 <b>북동쪽 ↗</b>으로 가면 라인1코스가 나옵니다.</p>
+        <dl class="detail-meta" aria-label="코스 정보표">
+          <div><dt>거리</dt><dd id="d-meta-dist">약 6.1km</dd></div>
+          <div><dt>난이도</dt><dd id="d-meta-diff"><span class="diff-badge diff-intermediate">중급</span></dd></div>
+          <div><dt>자갈마당에서</dt><dd id="d-meta-guide">북동쪽 ↗</dd></div>
+          <div id="d-meta-ele-row"><dt>상승고도</dt><dd id="d-meta-ele"></dd></div>
+          <div id="d-meta-dir-row"><dt>주행 방향</dt><dd id="d-meta-dir"></dd></div>
+          <div id="d-meta-char-row"><dt>성격</dt><dd id="d-meta-char">북쪽 능선 연결</dd></div>
+          <div id="d-meta-caution-row"><dt>주의 구간</dt><dd id="d-meta-caution"></dd></div>
+          <div><dt>코스 상태</dt><dd id="d-meta-status"></dd></div>
+          <div id="d-meta-checked-row"><dt>마지막 확인일</dt><dd id="d-meta-checked"></dd></div>
+        </dl>
+        <div class="ele-box" id="ele-box">
+          <div class="ele-head">
+            <h3>고도 프로필</h3>
+            <span id="ele-stats"></span>
+          </div>
+          <svg id="ele-svg" viewBox="0 0 340 118" role="img"
+               aria-label="선택한 코스의 거리별 고도 곡선"></svg>
+          <div class="ele-axis" id="ele-axis"><span>출발</span><span id="ele-axis-end">궤적 거리 약 7.8km</span></div>
+          <button class="gpx-dl" id="gpx-dl" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+            <span id="gpx-dl-label">라인1코스 GPX 다운로드 (일부 구간 실궤적)</span>
+          </button>
+          <p class="ele-note" id="ele-note">지도 선과 GPX는 전체 약 6.1km 중 일부 구간(약 2.9km)의 실궤적입니다. </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- 확대 보기 -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="지도 크게 보기">
@@ -1276,7 +1316,7 @@ p,h2,h3,.subtitle{word-break:keep-all}
       eleSvg.style.display = "none";
       eleAxis.hidden = true;
       gpxDlBtn.hidden = true;
-      eleNote.textContent = "지도 선·GPX는 라이딩하면서 추가 예정입니다.";
+      eleNote.textContent = "";
       return;
     }
     eleSvg.style.display = "";
@@ -1400,6 +1440,50 @@ p,h2,h3,.subtitle{word-break:keep-all}
   }
   var cardBtns = [];
 
+  /* 코스 설명 바텀시트 */
+  var sheetWrap = document.getElementById("course-sheet-wrap");
+  var sheetEl = document.getElementById("course-sheet");
+  var sheetHead = document.getElementById("course-sheet-head");
+  var sheetScroll = document.getElementById("course-sheet-scroll");
+  var sheetCloseBtn = document.getElementById("course-sheet-close");
+  var sheetLastTrigger = null;
+  function openCourseSheet(){
+    sheetLastTrigger = document.activeElement;
+    sheetWrap.classList.add("open");
+    sheetWrap.setAttribute("aria-hidden", "false");
+    document.body.classList.add("sheet-open");
+    sheetScroll.scrollTop = 0;
+    sheetCloseBtn.focus({ preventScroll: true });
+  }
+  function closeCourseSheet(){
+    if (!sheetWrap.classList.contains("open")) return;
+    sheetWrap.classList.remove("open");
+    sheetWrap.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("sheet-open");
+    if (sheetLastTrigger && sheetLastTrigger.focus) sheetLastTrigger.focus({ preventScroll: true });
+  }
+  sheetCloseBtn.addEventListener("click", closeCourseSheet);
+  document.getElementById("course-sheet-backdrop").addEventListener("click", closeCourseSheet);
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape") closeCourseSheet();
+  });
+  var sheetTouchY = null;
+  sheetHead.addEventListener("touchstart", function(ev){
+    sheetTouchY = ev.touches[0].clientY;
+  }, { passive: true });
+  sheetHead.addEventListener("touchmove", function(ev){
+    if (sheetTouchY === null) return;
+    var dy = ev.touches[0].clientY - sheetTouchY;
+    if (dy > 0) sheetEl.style.transform = "translateY(" + dy + "px)";
+  }, { passive: true });
+  sheetHead.addEventListener("touchend", function(ev){
+    if (sheetTouchY === null) return;
+    var dy = ev.changedTouches[0].clientY - sheetTouchY;
+    sheetTouchY = null;
+    sheetEl.style.transform = "";
+    if (dy > 70) closeCourseSheet();
+  });
+
   function selectCourse(course, scroll, source){
     detail.style.setProperty("--c", course.color);
     dBadge.style.color = course.ink || "#fff";
@@ -1417,14 +1501,17 @@ p,h2,h3,.subtitle{word-break:keep-all}
       dMetaDist.classList.remove("pending");
     } else {
       dDistPrefix.textContent = "";
-      dDist.textContent = "추가 예정";
-      dMetaDist.textContent = "추가 예정";
+      dDist.textContent = "";
+      dMetaDist.textContent = "";
       dMetaDist.classList.add("pending");
     }
     dDesc.textContent = course.desc;
     dMetaDiff.innerHTML = diffBadge(course);
     var dChar = document.getElementById("d-meta-char");
-    if (dChar) dChar.textContent = course.character || "라이딩하면서 추가 예정";
+    if (dChar){
+      dChar.textContent = course.character || "";
+      document.getElementById("d-meta-char-row").hidden = !course.character;
+    }
     var dCaution = document.getElementById("d-meta-caution");
     if (dCaution){
       dCaution.textContent = course.caution || "";
@@ -1437,12 +1524,12 @@ p,h2,h3,.subtitle{word-break:keep-all}
     }
     var dChecked = document.getElementById("d-meta-checked");
     if (dChecked){
-      dChecked.textContent = course.statusDate || "";
+      dChecked.textContent = course.statusDate ? course.statusDate.replace(/-/g, ".") : "";
       document.getElementById("d-meta-checked-row").hidden = !course.statusDate;
     }
     updateCourseGuide(course);
     if (course.status){
-      dMetaStatus.textContent = course.status + " (" + course.statusDate + ")";
+      dMetaStatus.textContent = course.status + " (" + course.statusDate.replace(/-/g, ".") + ")";
       dMetaStatus.classList.remove("pending");
     } else {
       dMetaStatus.textContent = "미정비 · 주의";
@@ -1468,6 +1555,9 @@ p,h2,h3,.subtitle{word-break:keep-all}
     }
     drawCourseHighlight();
     ensureLoop();
+    if (source === "card" || source === "legend"){
+      if (newFocus) openCourseSheet(); else closeCourseSheet();
+    }
   }
 
   COURSES.forEach(function(c){
