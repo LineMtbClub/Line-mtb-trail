@@ -771,8 +771,8 @@ main section:not(.cafe){padding:20px}
 .loc-status.error{color:#ffb4a8!important}
 .course .km{color:color-mix(in srgb,var(--c,#fff) 55%,#fff)!important}
 .legend button,.dir-chips button,.gpx-chips button{border-color:#6b7280!important; color:#fff!important}
-.cafe-actions{display:flex;flex-wrap:wrap;gap:10px}
-.cafe-actions a{flex:1 1 160px;justify-content:center}
+.cafe-actions{display:flex;flex-wrap:nowrap;gap:10px;width:100%}
+.cafe-actions a{flex:1 1 0;min-width:0;justify-content:center;white-space:nowrap;padding:0 10px;font-size:clamp(14px,4.2vw,17px)}
 .cafe a.insta{background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045)!important;color:#fff!important;border:1.5px solid #fff!important}
 
 </style>
