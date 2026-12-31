@@ -721,6 +721,9 @@ p,h2,h3,.subtitle{word-break:keep-all}
 .ts-note a{color:#ffd11a}
 @media (max-width:380px){.ts-head h2{font-size:27px}}
 @media (min-width:720px){#top-status{grid-template-columns:repeat(4,1fr);max-width:1128px;margin:14px auto}}
+/* 섹션 제목·본문 여백 통일 2026-12-31: 테두리 박스 안쪽 여백 */
+main section:not(.cafe){padding:20px}
+@media (max-width:640px){main section:not(.cafe){padding:16px}}
 
   /* 코스 설명 바텀시트 */
   body.sheet-open{overflow:hidden}
