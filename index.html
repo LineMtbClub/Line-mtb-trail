@@ -771,6 +771,10 @@ main section:not(.cafe){padding:20px}
 .loc-status.error{color:#ffb4a8!important}
 .course .km{color:color-mix(in srgb,var(--c,#fff) 55%,#fff)!important}
 .legend button,.dir-chips button,.gpx-chips button{border-color:#6b7280!important; color:#fff!important}
+.cafe-actions{display:flex;flex-wrap:wrap;gap:10px}
+.cafe-actions a{flex:1 1 160px;justify-content:center}
+.cafe a.insta{background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045)!important;color:#fff!important;border:1.5px solid #fff!important}
+
 </style>
 
 <body>
@@ -942,7 +946,10 @@ main section:not(.cafe){padding:20px}
       <h3>라인 MTB 클럽 카페</h3>
       <p>라이딩 소식과 코스 이야기는 네이버 카페에서 이어집니다.</p>
     </div>
-    <a href="https://cafe.naver.com/linemtbclub" target="_blank" rel="noopener">카페 바로가기 ↗</a>
+    <div class="cafe-actions">
+      <a href="https://cafe.naver.com/linemtbclub" target="_blank" rel="noopener">카페 바로가기 ↗</a>
+      <a class="insta" href="https://www.instagram.com/line.mtb.club/" target="_blank" rel="noopener">공식 인스타그램 ↗</a>
+    </div>
   </section>
 </main>
 
