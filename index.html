@@ -753,6 +753,26 @@ main section:not(.cafe){padding:20px}
     .sheet,.sheet-backdrop{transition:none}
   }
 </style>
+<style>
+/* 버튼 글자 대비 수정 2026-12-31: 보조 버튼 어두운 배경에 어두운 글자 해소 */
+.zoom-btn,.fit-btn,.download-row a.secondary{
+  background:#374151!important; color:#fff!important;
+  border:1.5px solid #9ca3af!important; min-height:48px!important;
+}
+.loc-btn,.gpx-dl,.download-row a:not(.secondary){
+  border:1.5px solid #ffd11a!important; color:#fff!important;
+}
+.progress-card .step{background:#374151!important; color:#fff!important}
+.status-note a{color:#ffd11a!important}
+.diff-sym.beginner{color:#4ade80!important}
+.diff-sym.intermediate{color:#60a5fa!important}
+.diff-sym.advanced{color:#f3f4f6!important}
+.diff-sym.pending{color:#d1d5db!important}
+.loc-status.error{color:#ffb4a8!important}
+.course .km{color:color-mix(in srgb,var(--c,#fff) 55%,#fff)!important}
+.legend button,.dir-chips button,.gpx-chips button{border-color:#6b7280!important; color:#fff!important}
+</style>
+
 <body>
 
 <header>
