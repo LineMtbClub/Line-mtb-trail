@@ -700,6 +700,28 @@ h1,h2{color:#ffd11a!important}
 img{filter:contrast(1.08) saturate(1.12)}
 #imap{border:3px solid #ffd11a!important;border-radius:20px!important;box-shadow:0 0 0 4px #000,0 16px 40px rgba(0,0,0,.6)!important}
 </style><style>/* top status 2col */ #top-status{display:grid;grid-template-columns:1fr 1fr;gap:10px} #top-status h2{grid-column:1/-1} #top-status>div{margin:0!important;flex-direction:column!important;align-items:flex-start!important}</style><style>.title-place::before{display:none!important}</style><style>#entrance-photos figure:nth-child(3) img{object-position:50% 62%!important}#entrance-photos figure:nth-child(4) img{object-position:72% 32%!important}</style><style>#entrance-photos figure:nth-child(2) img,#entrance-photos figure:nth-child(3) img,#entrance-photos figure:nth-child(4) img{object-fit:contain!important;background:#111}</style><style>#entrance-photos figure:nth-child(2) img,#entrance-photos figure:nth-child(3) img,#entrance-photos figure:nth-child(4) img{object-fit:cover!important;height:360px!important;background:transparent!important}#entrance-photos figure:nth-child(2) img{object-position:50% 50%!important}#entrance-photos figure:nth-child(3) img{object-position:50% 55%!important}#entrance-photos figure:nth-child(4) img{object-position:65% 40%!important}</style></head>
+<style>/* 글자 배열 디테일 2026-12-31 */
+p,h2,h3,.subtitle{word-break:keep-all}
+.stat,.course-name,.spot h3,.route span,.visit-box span{white-space:nowrap}
+#top-status{background:#0a0a0a;padding:16px;border-radius:24px;margin:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ts-head{grid-column:1/-1;margin-bottom:2px}
+.ts-head h2{color:#ffd11a;font-size:30px;line-height:1.15;white-space:nowrap}
+.ts-head p{color:#fff;font-size:15px;margin-top:3px;white-space:nowrap}
+.ts-card{border-radius:16px;padding:12px 13px;color:#fff;min-width:0}
+.ts-card.done{background:#0a3c28;border:2.5px solid #00e678}
+.ts-card.caution{background:#462d00;border:2.5px solid #ffaa00}
+.ts-name{display:flex;align-items:center;gap:7px;font-size:clamp(20px,5.7vw,24px);font-weight:800;line-height:1.15;white-space:nowrap}
+.ts-icon{flex:none;width:29px;height:29px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#000;font-size:19px;font-weight:900}
+.done .ts-icon{background:#00e678}.caution .ts-icon{background:#ffaa00}
+.ts-state{font-size:clamp(20px,5.6vw,22px);font-weight:800;line-height:1.25;margin-top:7px;white-space:nowrap}
+.done .ts-state{color:#00e678}.caution .ts-state{color:#ffaa00}
+.ts-detail{font-size:clamp(13.5px,3.9vw,14.5px);line-height:1.45;margin-top:4px;color:#e5e7eb;white-space:nowrap}
+.ts-date{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ts-note{grid-column:1/-1;margin:4px 2px 0;color:#d1d5db;font-size:15px;line-height:1.6}
+.ts-note a{color:#ffd11a}
+@media (max-width:380px){.ts-head h2{font-size:27px}}
+@media (min-width:720px){#top-status{grid-template-columns:repeat(4,1fr);max-width:1128px;margin:14px auto}}
+</style>
 <body>
 
 <header>
@@ -725,9 +747,17 @@ img{filter:contrast(1.08) saturate(1.12)}
     </div>
     <p class="header-version"><span class="stat os-badge">[ LINE OS <b>1.0</b> ]</span></p>
   </div>
-</header><section id="top-status" style="background:#0a0a0a;padding:20px;border-radius:24px;margin:16px">
-<h2 style="color:#ffd11a;font-size:34px;margin-bottom:14px">오늘 코스 상태 <small style="font-size:18px;color:#fff">코스별 마지막 확인일 기준</small></h2>
-<div style="display:flex;justify-content:space-between;align-items:center;background:#0a3c28;border:3px solid #00e678;border-radius:18px;padding:16px;margin:10px 0;color:#fff"><b style="font-size:28px"><span style="background:#00e678;color:#000;border-radius:50%;padding:4px 12px">✓</span> 라인1</b><span style="text-align:right"><b style="color:#00e678;font-size:26px">정비 완료</b><br><small>낙엽·코스 정비 2026-12-25</small></span></div><div style="display:flex;justify-content:space-between;align-items:center;background:#0a3c28;border:3px solid #00e678;border-radius:18px;padding:16px;margin:10px 0;color:#fff"><b style="font-size:28px"><span style="background:#00e678;color:#000;border-radius:50%;padding:4px 12px">✓</span> 라인2</b><span style="text-align:right"><b style="color:#00e678;font-size:26px">정비 완료</b><br><small>낙엽·나무 정비 2026-12-19</small></span></div><div style="display:flex;justify-content:space-between;align-items:center;background:#0a3c28;border:3px solid #00e678;border-radius:18px;padding:16px;margin:10px 0;color:#fff"><b style="font-size:28px"><span style="background:#00e678;color:#000;border-radius:50%;padding:4px 12px">✓</span> 라인3</b><span style="text-align:right"><b style="color:#00e678;font-size:26px">정비 완료</b><br><small>인증사진 확인 2026-12-19</small></span></div><div style="display:flex;justify-content:space-between;align-items:center;background:#0a3c28;border:3px solid #00e678;border-radius:18px;padding:16px;margin:10px 0;color:#fff"><b style="font-size:28px"><span style="background:#00e678;color:#000;border-radius:50%;padding:4px 12px">✓</span> 라인3-1</b><span style="text-align:right"><b style="color:#00e678;font-size:26px">정비 완료</b><br><small>낙엽 정비 2026-12-18</small></span></div><div style="display:flex;justify-content:space-between;align-items:center;background:#0a3c28;border:3px solid #00e678;border-radius:18px;padding:16px;margin:10px 0;color:#fff"><b style="font-size:28px"><span style="background:#00e678;color:#000;border-radius:50%;padding:4px 12px">✓</span> 라인4</b><span style="text-align:right"><b style="color:#00e678;font-size:26px">정비 완료</b><br><small>낙엽·나무 정비 2026-12-19</small></span></div><div style="display:flex;justify-content:space-between;align-items:center;background:#462d00;border:3px solid #ffaa00;border-radius:18px;padding:16px;margin:10px 0;color:#fff"><b style="font-size:28px"><span style="background:#ffaa00;color:#000;border-radius:50%;padding:4px 12px">!</span> 라인5</b><span style="text-align:right"><b style="color:#ffaa00;font-size:26px">미정비·주의</b><br><small>확인 전 · 주의해서 타세요</small></span></div><div style="display:flex;justify-content:space-between;align-items:center;background:#462d00;border:3px solid #ffaa00;border-radius:18px;padding:16px;margin:10px 0;color:#fff"><b style="font-size:28px"><span style="background:#ffaa00;color:#000;border-radius:50%;padding:4px 12px">!</span> 라인6</b><span style="text-align:right"><b style="color:#ffaa00;font-size:26px">미정비·주의</b><br><small>확인 전 · 주의해서 타세요</small></span></div><p style="grid-column:1/-1;margin:4px 2px 0;color:#d1d5db;font-size:16px;line-height:1.6">라인1·2·3·3-1·4는 정비 완료, 라인5·6은 미정비라 주의가 필요해요. 비·낙석·쓰러진 나무 같은 현장 상황은 <a href="https://cafe.naver.com/linemtbclub" target="_blank" rel="noopener" style="color:#ffd11a">네이버 카페 코스 상황실</a> 최신 글을 먼저 확인해 주세요.</p></section>
+</header><section id="top-status" aria-label="오늘 코스 상태">
+<div class="ts-head"><h2>오늘 코스 상태</h2><p>코스별 마지막 확인일 기준</p></div>
+<div class="ts-card done"><div class="ts-name"><span class="ts-icon">✓</span>라인1</div><div class="ts-state">정비 완료</div><p class="ts-detail">낙엽·코스 정비<br><span class="ts-date">2026.12.25</span></p></div>
+<div class="ts-card done"><div class="ts-name"><span class="ts-icon">✓</span>라인2</div><div class="ts-state">정비 완료</div><p class="ts-detail">낙엽·나무 정비<br><span class="ts-date">2026.12.19</span></p></div>
+<div class="ts-card done"><div class="ts-name"><span class="ts-icon">✓</span>라인3</div><div class="ts-state">정비 완료</div><p class="ts-detail">인증사진 확인<br><span class="ts-date">2026.12.19</span></p></div>
+<div class="ts-card done"><div class="ts-name"><span class="ts-icon">✓</span>라인3-1</div><div class="ts-state">정비 완료</div><p class="ts-detail">낙엽 정비<br><span class="ts-date">2026.12.18</span></p></div>
+<div class="ts-card done"><div class="ts-name"><span class="ts-icon">✓</span>라인4</div><div class="ts-state">정비 완료</div><p class="ts-detail">낙엽·나무 정비<br><span class="ts-date">2026.12.19</span></p></div>
+<div class="ts-card caution"><div class="ts-name"><span class="ts-icon">!</span>라인5</div><div class="ts-state">미정비·주의</div><p class="ts-detail">확인 전<br><span class="ts-date">주의해서 타세요</span></p></div>
+<div class="ts-card caution"><div class="ts-name"><span class="ts-icon">!</span>라인6</div><div class="ts-state">미정비·주의</div><p class="ts-detail">확인 전<br><span class="ts-date">주의해서 타세요</span></p></div>
+<p class="ts-note">라인1·2·3·3-1·4는 정비 완료, 라인5·6은 미정비라 주의가 필요해요. 비·낙석·쓰러진 나무 같은 현장 상황은 <a href="https://cafe.naver.com/linemtbclub" target="_blank" rel="noopener">네이버 카페 코스 상황실</a> 최신 글을 먼저 확인해 주세요.</p>
+</section>
 
 <main>
   <div class="layout">
